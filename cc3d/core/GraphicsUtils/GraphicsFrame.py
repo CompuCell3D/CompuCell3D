@@ -420,15 +420,18 @@ class GraphicsFrame:
             print("Could not extract CellShellOptimization setting using default")
 
         self.gd.draw(screenshot_data=self.current_screenshot_data, bsd=basic_simulation_data, screenshot_name='')
-
         # this call seems to be needed to refresh vtk widget
         self.gd.get_renderer().ResetCameraClippingRange()
         # essential call to refresh screen . otherwise need to move/resize graphics window
         self.Render()
 
     def Render(self):
-        """
-        Do rendering
+        """Render the frame through the concrete graphics backend.
+
+        The Qt6 Player subclass overrides this method to call the underlying
+        VTK render window explicitly.  Keeping this hook in the backend
+        neutral base class preserves the existing off-screen and non-Qt
+        implementations.
 
         :return: None
         """

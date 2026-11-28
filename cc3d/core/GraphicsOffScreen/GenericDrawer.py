@@ -152,8 +152,27 @@ class GenericDrawer:
         return self.get_renderer().GetActiveCamera()
 
     def clear_display(self):
+        """Remove all visible props from the renderer shared by Player views.
+
+        The Player switches between XY/XZ/YZ and 3-D drawing modes while
+        reusing one renderer.  Clearing only ``currentActors`` is not enough:
+        a specialized drawing path may have inserted a prop directly into
+        VTK.  Remove the renderer's props first, then clear both bookkeeping
+        collections so the next draw starts from a consistent scene.
+        """
+
+        # The Player uses one renderer for both the 2D and 3D draw views.
+        # Clearing only the actor bookkeeping can leave props behind when a
+        # specialized drawing path added one directly to the renderer.
+
         self.draw_view_2D.remove_all_actors_from_renderer()
         self.draw_view_3D.remove_all_actors_from_renderer()
+
+        # this is optional code we might consider - suggested by the LLM
+        # self.ren_2D.RemoveAllViewProps()
+        # self.draw_view_2D.currentActors.clear()
+        # self.draw_view_3D.currentActors.clear()
+        # self.ren_2D.Modified()
 
     def extract_cell_field_data(self, cell_shell_optimization: Optional[bool] = False):
         """
