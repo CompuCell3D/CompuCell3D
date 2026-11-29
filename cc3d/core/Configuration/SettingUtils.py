@@ -13,8 +13,10 @@ from .settingdict import SerializerUtil
 from cc3d.core.GraphicsOffScreen.primitives import Color, Point2D, Size2D
 
 try:
-    from PyQt5.QtGui import QColor
-    from PyQt5.QtCore import QPoint, QSize, QByteArray
+    # The Player uses PyQt6.  Keep the no-Qt fallback so core settings tools
+    # that do not create a GUI can still import this module.
+    from PyQt6.QtGui import QColor
+    from PyQt6.QtCore import QPoint, QSize, QByteArray
 except ImportError:
     QColor = None
     QPoint = None

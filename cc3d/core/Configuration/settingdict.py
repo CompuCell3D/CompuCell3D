@@ -1,3 +1,4 @@
+import os
 import sqlite3
 import locale
 
@@ -435,8 +436,24 @@ class SettingsSQL(object):
         return self.setting(key)
 
     def on_close(self):
+        """Flush cached settings, recreating a database deleted while open.
+
+        The Player keeps a settings connection open for the lifetime of a
+        simulation.  If the SQLite file is removed externally before the
+        Player closes, the connection still points at the deleted inode and
+        SQLite can reject the final write as read-only.  Reopen the expected
+        path in that specific case so the cached settings can be persisted.
+        """
         if self.conn is None:
             return
+
+        if not os.path.exists(self.filename):
+            self.conn.close()
+            self.conn = sqlite3.connect(self.filename, timeout=10.0)
+            self.conn.execute("PRAGMA journal_mode=DELETE")
+            self.conn.execute("PRAGMA synchronous=NORMAL")
+            self.conn.execute("PRAGMA busy_timeout=10000")
+            self._create_table()
 
         self._sync_cache_to_db()
 
