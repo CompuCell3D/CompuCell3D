@@ -45,8 +45,18 @@ def add_new_plot_window(title='', xAxisTitle='', yAxisTitle='', xScaleType='line
         pwd = PlotWindowDummy()
         return pwd
 
+    # A Player view manager can exist even when the optional plotting
+    # dependencies are unavailable. In that case create_plot_manager()
+    # returns PlotManagerBase, whose plotting methods are intentional no-ops
+    # and do not produce a window. Returning None here makes the otherwise
+    # valid simulation fail later when a steppable calls a plot method (for
+    # example, showAllPlots()).
+    plot_manager = getattr(view_manager, 'plotManager', None)
+    if not getattr(plot_manager, 'plotsSupported', True):
+        return PlotWindowDummy()
+
     try:
-        plot_window = view_manager.plotManager.get_new_plot_window()
+        plot_window = plot_manager.get_new_plot_window()
     except Exception as e:
         full_options_dict = {
             'title': title,
@@ -59,7 +69,7 @@ def add_new_plot_window(title='', xAxisTitle='', yAxisTitle='', xScaleType='line
         if config_options:
             full_options_dict.update(config_options)
 
-        plot_window = view_manager.plotManager.get_new_plot_window(full_options_dict)
+        plot_window = plot_manager.get_new_plot_window(full_options_dict)
 
     if not plot_window:
         raise AttributeError(
