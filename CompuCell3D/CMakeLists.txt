@@ -182,6 +182,9 @@ IF(COMPUCELL3D_TEST)
     find_package(GTest CONFIG REQUIRED)
     include(GoogleTest)
     add_subdirectory(tests/unit)
+    if(TARGET TestsPDESolvers AND TARGET cc3d_unit_all)
+        add_dependencies(cc3d_unit_all TestsPDESolvers)
+    endif()
 ENDIF(COMPUCELL3D_TEST)
 
 # Always include the top level source for compiles

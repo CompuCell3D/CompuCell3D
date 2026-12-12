@@ -13,6 +13,9 @@ target_link_libraries(cc3d_conformance_runner
         cc3d::VolumeTracker
         cc3d::Volume
 )
+cc3d_keep_plugin_registration(cc3d_conformance_runner
+    CellTypeShared VolumeTrackerShared VolumeShared
+)
 
 if(TARGET yaml-cpp::yaml-cpp)
     target_link_libraries(cc3d_conformance_runner PRIVATE yaml-cpp::yaml-cpp)

@@ -11,6 +11,7 @@ target_link_libraries(cc3d_unit_contact
         cc3d::CellType
         cc3d::Contact
 )
+cc3d_keep_plugin_registration(cc3d_unit_contact CellTypeShared ContactShared)
 
 gtest_discover_tests(cc3d_unit_contact
     TEST_PREFIX cc3d_unit_contact.
@@ -31,6 +32,7 @@ target_link_libraries(cc3d_unit_contact_hex
         cc3d::CellType
         cc3d::Contact
 )
+cc3d_keep_plugin_registration(cc3d_unit_contact_hex CellTypeShared ContactShared)
 
 gtest_discover_tests(cc3d_unit_contact_hex
     TEST_PREFIX cc3d_unit_contact_hex.

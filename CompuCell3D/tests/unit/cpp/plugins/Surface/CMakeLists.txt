@@ -12,6 +12,7 @@ target_link_libraries(cc3d_unit_surface
         cc3d::SurfaceTracker
         cc3d::Surface
 )
+cc3d_keep_plugin_registration(cc3d_unit_surface CellTypeShared SurfaceTrackerShared SurfaceShared)
 
 gtest_discover_tests(cc3d_unit_surface
     TEST_PREFIX cc3d_unit_surface.
@@ -33,6 +34,7 @@ target_link_libraries(cc3d_unit_surface_hex
         cc3d::SurfaceTracker
         cc3d::Surface
 )
+cc3d_keep_plugin_registration(cc3d_unit_surface_hex CellTypeShared SurfaceTrackerShared SurfaceShared)
 
 gtest_discover_tests(cc3d_unit_surface_hex
     TEST_PREFIX cc3d_unit_surface_hex.

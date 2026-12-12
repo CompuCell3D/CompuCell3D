@@ -11,6 +11,7 @@ target_link_libraries(cc3d_unit_volume_tracker
         cc3d::CellType
         cc3d::VolumeTracker
 )
+cc3d_keep_plugin_registration(cc3d_unit_volume_tracker CellTypeShared VolumeTrackerShared)
 
 gtest_discover_tests(cc3d_unit_volume_tracker
     TEST_PREFIX cc3d_unit_volume_tracker.

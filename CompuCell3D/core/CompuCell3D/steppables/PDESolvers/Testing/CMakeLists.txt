@@ -1,3 +1,9 @@
-ADD_EXECUTABLE(TestsPDESolvers TestsPDESolvers.cpp)
-TARGET_LINK_LIBRARIES(TestsPDESolvers cppunit PDESolversShared)
-ADD_TEST(PDESolversTests TestsPDESolvers)
+find_path(CPPUNIT_INCLUDE_DIR cppunit/TestSuite.h)
+find_library(CPPUNIT_LIBRARY cppunit)
+
+if(CPPUNIT_INCLUDE_DIR AND CPPUNIT_LIBRARY)
+  ADD_EXECUTABLE(TestsPDESolvers TestsPDESolvers.cpp)
+  TARGET_INCLUDE_DIRECTORIES(TestsPDESolvers PRIVATE ${CPPUNIT_INCLUDE_DIR})
+  TARGET_LINK_LIBRARIES(TestsPDESolvers ${CPPUNIT_LIBRARY} PDESolversShared)
+  ADD_TEST(PDESolversTests TestsPDESolvers)
+endif()

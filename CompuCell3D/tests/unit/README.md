@@ -72,7 +72,7 @@ Recommended approach:
 
 ### macOS and Linux
 
-From the repo root:
+From the `CompuCell3D` source directory, after activating the Conda environment used to compile CC3D (the commands below assume `CONDA_PREFIX` is set):
 
 ```bash
 cmake -S . -B build-unit \
@@ -80,15 +80,20 @@ cmake -S . -B build-unit \
   -DBUILD_PYINTERFACE=OFF \
   -DBUILD_CPP_ONLY_EXECUTABLE=OFF \
   -DGTest_ROOT="$CONDA_PREFIX" \
-  -DEIGEN3_INCLUDE_DIR="$PWD/core/Eigen"
+  -DEIGEN3_INCLUDE_DIR="$PWD/core/Eigen" \
+  -DCMAKE_PREFIX_PATH="$CONDA_PREFIX"
 
 cmake --build build-unit --target cc3d_unit_volume -j4
 
-ctest --test-dir build-unit -R cc3d_unit_volume --output-on-failure
+ctest --test-dir build-unit -R 'cc3d_unit_volume\.' --output-on-failure
 ```
 
 If `cmake` and `ctest` are installed only inside a conda environment, activate that environment first.
 If `gtest` is also coming from conda, keep `GTest_ROOT` pointed at the active environment to avoid mixing headers from one environment with libraries from another.
+The unit-test CMake configuration finds Python with `FindPython3`; no Python executable or library path needs to be hardcoded. On macOS, the test target explicitly retains the Python and plugin dylibs needed for runtime symbol resolution and plugin registration.
+The conformance runner also requires `yaml-cpp`; install it in the active environment if CMake cannot find it (for example, `mamba install -c conda-forge yaml-cpp`).
+
+The CTest filter above runs only the Volume test cases. A broader `-R cc3d_unit_volume` filter can also match the VolumeTracker placeholder test before that target has been built.
 
 ### Windows
 
