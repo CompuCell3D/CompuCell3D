@@ -1,6 +1,4 @@
-# Draft plugin test grouping.
-#
-# Example future structure:
+# Plugin-specific native unit tests.
 add_subdirectory(Contact)
 add_subdirectory(Volume)
 add_subdirectory(Surface)

@@ -1,11 +1,7 @@
-# Draft CMake entry point for future unit and conformance tests.
+# Unit and conformance tests are enabled from the top-level CMakeLists.txt
+# when COMPUCELL3D_TEST is ON.
 #
-# This file is intentionally not wired into the top-level build yet.
-# The target structure below is the proposed starting point once the
-# repository is ready to adopt GoogleTest/CTest for native plugin tests.
-#
-# Expected subdirectories:
-#   cpp/     native C++ unit and component tests
-#   python/  pytest-based orchestration and spec runners
+# Current targets live under cpp/. Python orchestration is planned but is not
+# currently wired into the build.
 
 add_subdirectory(cpp)

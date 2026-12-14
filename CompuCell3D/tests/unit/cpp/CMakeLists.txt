@@ -1,12 +1,11 @@
-# Draft C++ unit test layout.
+# Native C++ unit and conformance test targets.
 #
-# Proposed targets:
+# Aggregate build targets:
 #   cc3d_unit_fixtures
 #   cc3d_unit_contact
 #   cc3d_unit_volume
 #   cc3d_unit_surface
-#
-# Example future structure:
+
 add_library(cc3d_unit_test_defaults INTERFACE)
 target_compile_features(cc3d_unit_test_defaults INTERFACE cxx_std_17)
 if(APPLE)

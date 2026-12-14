@@ -1,7 +1,7 @@
 version: 1
 title: potts_unit_test_v1
 description: >
-  Draft schema description for deterministic local Cellular Potts Model
+  Schema description for deterministic local Cellular Potts Model
   conformance tests shared across implementations.
 required:
   - version
@@ -31,6 +31,8 @@ field_notes:
     item_required:
       - id
       - type
+      - target_volume
+      - lambda_volume
       - pixels
   medium:
     type: mapping

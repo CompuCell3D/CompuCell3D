@@ -1,4 +1,4 @@
-# CC3D Unit Test Architecture Draft
+# CC3D Unit Tests
 
 This directory is the proposed home for deterministic unit and conformance tests.
 It complements the existing simulation/regression tests in `tests/` and does not replace them.
@@ -261,7 +261,7 @@ Schema constraints for v1:
 - No simulator-stepping loops.
 - No random seeds in v1.
 
-## First 5 Pilot Test Cases
+## Initial Conformance Cases
 
 1. `contact_basic_interface_2d.yaml`
    Two adjacent cells of different types on a fixed 2D lattice. Validate one local contact-energy delta.
@@ -278,14 +278,18 @@ Schema constraints for v1:
 5. `surface_single_pixel_gain_2d.yaml`
    One candidate copy changes local perimeter/surface. Validate the local surface constraint contribution.
 
-## Implementation Order
+## Current Coverage and Next Priorities
 
-1. Add `GoogleTest` and `CTest` plumbing under `tests/unit/cpp`.
-2. Build the `cc3d_unit_fixtures` helper library.
-3. Implement native Contact tests first.
-4. Implement a YAML loader for the v1 schema.
-5. Make the first three Contact cases executable from both C++ and Python-driven runners.
-6. Add Volume and Surface component tests after the fixture API stabilizes.
+The current native suite covers selected Contact, Volume, Surface, SurfaceTracker,
+and VolumeTracker behavior. The YAML runner currently executes a local Volume
+energy case; Contact and Surface conformance cases are specified but are not yet
+implemented in the runner. The Python runner directory is also a placeholder.
+
+The main gap is coverage breadth. Expand deterministic tests across remaining
+plugins and core libraries, then add conformance runner support for the other
+specified query kinds. Keep the existing simulator fixture focused on small,
+deterministic component scenarios and add lower-level unit tests alongside it
+where a class can be tested without initializing a simulator.
 
 ## Non-Goals For V1
 
