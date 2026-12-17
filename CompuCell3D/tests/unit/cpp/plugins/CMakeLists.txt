@@ -6,3 +6,5 @@ add_subdirectory(SurfaceTracker)
 add_subdirectory(VolumeTracker)
 add_subdirectory(AdhesionFlex)
 add_subdirectory(BoundaryMonitor)
+add_subdirectory(BoundaryPixelTracker)
+
