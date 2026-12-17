@@ -8,4 +8,7 @@ add_subdirectory(AdhesionFlex)
 add_subdirectory(BoundaryMonitor)
 add_subdirectory(BoundaryPixelTracker)
 add_subdirectory(CellType)
+add_subdirectory(CellTypeMonitor)
+add_subdirectory(CenterOfMass)
+add_subdirectory(Chemotaxis)
 
