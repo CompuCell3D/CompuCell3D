@@ -7,4 +7,5 @@ add_subdirectory(VolumeTracker)
 add_subdirectory(AdhesionFlex)
 add_subdirectory(BoundaryMonitor)
 add_subdirectory(BoundaryPixelTracker)
+add_subdirectory(CellType)
 
