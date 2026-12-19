@@ -38,6 +38,7 @@ add_custom_target(cc3d_conformance_all)
 
 add_subdirectory(fixtures)
 add_subdirectory(conformance)
+add_subdirectory(core)
 add_subdirectory(plugins)
 
 if(TARGET TestsPDESolvers)

@@ -347,12 +347,6 @@ namespace CompuCell3D {
         // then you may get the following (max_z-0) % max_z =0, whereas it should be 1 !
 CC3D_Log(LOG_TRACE) << "******************CHANGE BEGIN**************************";
         int counter = 0;
-        Point3D ptFlipNeighbor = potts->getFlipNeighbor();
-        Point3D deltaFlip;
-
-        deltaFlip = pt;
-        deltaFlip -= ptFlipNeighbor;
-
         for (unsigned int i = 0; i < neighborSize; ++i) {
             ptAdj = pt;
             ptAdj += neighborsOffsetVec[i];
@@ -469,12 +463,6 @@ CC3D_Log(LOG_TRACE) << "******************CHANGE BEGIN**************************
         // then you may get the following (max_z-0) % max_z =0, whereas it should be 1 !
 
         int counter = 0;
-        Point3D ptFlipNeighbor = potts->getFlipNeighbor();
-        Point3D deltaFlip;
-
-        deltaFlip = pt;
-        deltaFlip -= ptFlipNeighbor;
-
         for (unsigned int i = 0; i < neighborSize; ++i) {
             ptAdj = pt;
             ptAdj += neighborsOffsetVec[i];
@@ -591,12 +579,6 @@ CC3D_Log(LOG_TRACE) << "******************CHANGE BEGIN**************************
 
 
         int counter = 0;
-        Point3D ptFlipNeighbor = potts->getFlipNeighbor();
-        Point3D deltaFlip;
-
-        deltaFlip = pt;
-        deltaFlip -= ptFlipNeighbor;
-
         for (unsigned int i = 0; i < neighborSize; ++i) {
             ptAdj = pt;
             ptAdj += neighborsOffsetVec[i];

@@ -135,6 +135,12 @@ Recommended target layout:
 - `cc3d_unit_fixtures`
   Shared helper library for constructing tiny deterministic CPM states.
 
+- `cc3d_unit_simulator`
+  Tests Simulator state, field registration and ownership, initialization, and the start/step lifecycle.
+
+- `cc3d_unit_potts3d`
+  Tests Potts cell inventory, energy registration and aggregation, configuration, and Metropolis copy behavior. Fast and BoundaryWalker are covered; BoundaryWalker uses GlobalBoundaryPixelTracker. MetropolisList is intentionally not covered because it is not used in practice.
+
 - `cc3d_unit_contact`
   Native tests for Contact plugin behavior.
 

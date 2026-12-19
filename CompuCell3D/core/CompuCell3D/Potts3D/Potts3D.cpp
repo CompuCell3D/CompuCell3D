@@ -199,22 +199,29 @@ void Potts3D::registerAutomaton(Automaton *autom) { automaton = autom; }
 Automaton *Potts3D::getAutomaton() { return automaton; }
 
 void Potts3D::registerEnergyFunction(EnergyFunction *function) {
-
-    energyCalculator->registerEnergyFunctionWithName(function, function->toString());
-
+    registerEnergyFunctionWithName(function, function ? function->toString() : std::string());
 }
 
 void Potts3D::registerEnergyFunctionWithName(EnergyFunction *_function, std::string _functionName) {
-
+    if (!_function) throw CC3DException("registerEnergyFunction() function cannot be NULL!");
+    if (nameToEnergyFunctionMap.find(_functionName) != nameToEnergyFunctionMap.end()) {
+        throw CC3DException("Energy function already registered: " + _functionName);
+    }
     energyCalculator->registerEnergyFunctionWithName(_function, _functionName);
+    energyFunctions.push_back(_function);
+    nameToEnergyFunctionMap.insert(std::make_pair(_functionName, _function));
 }
 
 
 void Potts3D::unregisterEnergyFunction(std::string _functionName) {
 
     energyCalculator->unregisterEnergyFunction(_functionName);
-    return;
+    const auto registered = nameToEnergyFunctionMap.find(_functionName);
+    if (registered == nameToEnergyFunctionMap.end()) return;
 
+    energyFunctions.erase(std::remove(energyFunctions.begin(), energyFunctions.end(), registered->second),
+                          energyFunctions.end());
+    nameToEnergyFunctionMap.erase(registered);
 }
 
 double Potts3D::getEnergy() { return energy; }

@@ -389,13 +389,16 @@ double OrientedContactPlugin::getMediumOrientation(const Point3D &pt, const Cell
       
    }
 
-
+   return 0.0;
 }
 
 double OrientedContactPlugin::changeEnergy(const Point3D &pt,
                                   const CellG *newCell,
                                   const CellG *oldCell) {
 
+  if (newCell == oldCell) {
+    return 0.0;
+  }
 
   double energy = 0;
   unsigned int token = 0;
