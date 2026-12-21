@@ -4,6 +4,7 @@
 {% set build_number = versions.get('build_number', 0) %}
 {% set numpy_version = versions.get('numpy_version') %}
 {% set cc3d_network_solvers_version = versions.get('cc3d_network_solvers_version') %}
+{% set cc3dext_maboss_version = versions.get('cc3dext_maboss_version') %}
 {% set cmake_version = versions.get('cmake_version') %}
 {% set vtk_version = versions.get('vtk_version') %}
 {% set swig_version = versions.get('swig_version') %}
@@ -75,7 +76,8 @@ requirements:
     - jinja2
     - lxml
     - pyyaml
-    - cc3d-network-solvers>={{ cc3d_network_solvers_version }}
+    - cc3d-network-solvers={{ cc3d_network_solvers_version }}
+    - cc3dext-maboss={{ cc3dext_maboss_version }}
     - simservice
     - ipykernel{{ ipykernel_version }}
     - notebook{{ notebook_version }}
