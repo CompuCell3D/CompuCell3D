@@ -18,7 +18,6 @@
 // #include "ScalableFlexibleDiffusionSolverFE.h"
 #include "DiffusionSolverFE.h"
 #include "DiffusionSolverFE_CPU.h"
-#include "DiffusionSolverFE_CPU_Implicit.h"
 
 #if OPENCL_ENABLED == 1
 #include "FlexibleDiffusionSolverFE_GPU.h"
@@ -126,12 +125,6 @@ auto steadyStateDiffusionSolverProxy = registerPlugin<Steppable, SteadyStateDiff
 auto diffusionSolverFEProxy = registerPlugin<Steppable, DiffusionSolverFE_CPU>(
         "DiffusionSolverFE",
         "Solves diffusion equation on the lattice. Uses Forward Euler method - finite difference.  Also, uses automatic scaling.",
-        &Simulator::steppableManager
-);
-
-auto diffusionSolverFEImplicitProxy = registerPlugin<Steppable, DiffusionSolverFE_CPU_Implicit>(
-        "DiffusionSolverFE_Implicit",
-        "Solves diffusion equation on the lattice. Uses Implicit method - finite difference.",
         &Simulator::steppableManager
 );
 

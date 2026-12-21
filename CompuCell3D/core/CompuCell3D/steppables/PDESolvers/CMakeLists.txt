@@ -7,13 +7,11 @@ IF(MSVC)
 	SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /wd4251")
 ENDIF(MSVC)
 
-#enable looking for the FindEigen3.cmake and FindOpenCL.cmake (if requested) files in the source directory
+#enable looking for the FindOpenCL.cmake file (if requested) in the source directory
 MESSAGE(STATUS ${CMAKE_SOURCE_DIR})
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_SOURCE_DIR})
 
-#for the implicit diffusion solver
-find_package(Eigen3 REQUIRED)
-SET(INCLUDE_DIRS $<BUILD_INTERFACE:${EIGEN3_INCLUDE_DIR}>)
+SET(INCLUDE_DIRS)
 
 SET (HEADER_FILES
   ConcentrationFieldIO.h
@@ -37,7 +35,6 @@ SET (HEADER_FILES
   # FiPySolver.h
   DiffusionSolverFE.h
   DiffusionSolverFE_CPU.h
-  DiffusionSolverFE_CPU_Implicit.h
   FlexibleDiffusionSolverADE.h
   KernelDiffusionSolver.h
   GPUSolverParams.h
@@ -190,7 +187,6 @@ ADD_COMPUCELL3D_STEPPABLE(PDESolvers
   FastDiffusionSolver2DFE.cpp
   DiffusionSolverFE.cpp
   DiffusionSolverFE_CPU.cpp
-  DiffusionSolverFE_CPU_Implicit.cpp
   SteadyStateDiffusionSolver2D.cpp
   SteadyStateDiffusionSolver.cpp
   PDESolversProxy.cpp
@@ -209,6 +205,9 @@ ADD_COMPUCELL3D_STEPPABLE(PDESolvers
 #  ${CUDA_SRCS}
   ${OPENCL_SRCS}
   ${HEADER_FILES}
+
+  EXCLUDE_SOURCES
+  DiffusionSolverFE_CPU_Implicit.cpp
 
   LINK_LIBRARIES 
   ${STEPPABLE_DEPENDENCIES} 

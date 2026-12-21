@@ -1,4 +1,4 @@
-CMAKE_MINIMUM_REQUIRED(VERSION 3.14)
+cmake_minimum_required(VERSION 3.14)
 PROJECT(COMPUCELL3D)
 
 
@@ -326,6 +326,11 @@ include(compucell3d_cmake_macros.cmake)
 
 if(MSVC)
     add_definitions(-D_CRT_SECURE_NO_WARNINGS)
+    # The Windows SDK declares a global `byte` type while the MSVC STL
+    # declares std::byte. Existing CC3D headers use broad std namespaces,
+    # which makes those names ambiguous when Windows headers are included.
+    # CC3D does not use std::byte, so disable that STL declaration on MSVC.
+    add_compile_definitions(_HAS_STD_BYTE=0)
 endif()
 
 # setting up compilation environment for XML parser based on Expat library

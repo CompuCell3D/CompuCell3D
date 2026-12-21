@@ -17,7 +17,6 @@
 #include <PublicUtilities/ParallelUtilsOpenMP.h>
 
 #include "DiffusionSolverFE_CPU.h"
-#include "DiffusionSolverFE_CPU_Implicit.h"
 #include "GPUEnabled.h"
 
 #include "MyTime.h"
@@ -1248,9 +1247,6 @@ std::string DiffusionSolverFE<Cruncher>::steerableName() {
 //Add new solvers here
 template
 class CompuCell3D::DiffusionSolverFE<DiffusionSolverFE_CPU>;
-
-template
-class CompuCell3D::DiffusionSolverFE<DiffusionSolverFE_CPU_Implicit>;
 
 #if OPENCL_ENABLED == 1
 template class CompuCell3D::DiffusionSolverFE<DiffusionSolverFE_OpenCL>;
