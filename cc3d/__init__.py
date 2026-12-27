@@ -73,9 +73,9 @@ if sys.platform.startswith('win'):
     path_env_list = path_env.split(';')
 
     # needed for maboss
-    python_exe = Path(sys.executable)
-    python_exe_dir = python_exe.parent
-    mingw_bin_path = python_exe_dir.joinpath('Library', 'mingw-w64', 'bin')
+    # python_exe = Path(sys.executable)
+    # python_exe_dir = python_exe.parent
+    # mingw_bin_path = python_exe_dir.joinpath('Library', 'mingw-w64', 'bin')
 
     path_env_list = list(map(lambda pth: abspath(pth), path_env_list))
 
@@ -87,7 +87,7 @@ if sys.platform.startswith('win'):
 
         os.add_dll_directory(os.environ['COMPUCELL3D_PLUGIN_PATH'])
         os.add_dll_directory(os.environ['COMPUCELL3D_STEPPABLE_PATH'])
-        os.add_dll_directory(str(mingw_bin_path))
+        # os.add_dll_directory(str(mingw_bin_path))
 
 
     else:
