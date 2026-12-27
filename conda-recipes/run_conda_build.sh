@@ -53,11 +53,11 @@ echo $config_yaml
 if [ $exit_code -eq 1 ]; then
   echo "boa is available in PATH"
 #  conda render . -e "$config_yaml"
-    conda mambabuild -c conda-forge -c compucell3d . --python="$PYTHON_VERSION" -e "$config_yaml"
+    CONDA_CHANNEL_PRIORITY=flexible conda mambabuild -O -c compucell3d -c conda-forge . --python="$PYTHON_VERSION" -e "$config_yaml"
 else
   echo "boa is not available in PATH"
 #  conda render . -e "$config_yaml"
-  conda build -c conda-forge -c compucell3d . --python="$PYTHON_VERSION" -e "$config_yaml"
+  CONDA_CHANNEL_PRIORITY=flexible conda build -O -c compucell3d -c conda-forge . --python="$PYTHON_VERSION" -e "$config_yaml"
 
 fi
 
