@@ -22,10 +22,10 @@ exit_code=$?
 
 if [ $exit_code -eq 1 ]; then
   echo "boa is available in PATH"
-  conda mambabuild -c local -c conda-forge -c compucell3d . --python="$PYTHON_VERSION"
+  CONDA_CHANNEL_PRIORITY=flexible conda mambabuild -c local -c conda-forge -c compucell3d . --python="$PYTHON_VERSION"
 else
   echo "boa is not available in PATH"
-  conda build -c local -c conda-forge -c compucell3d . --python="$PYTHON_VERSION"
+  CONDA_CHANNEL_PRIORITY=flexible conda build -c local -c conda-forge -c compucell3d . --python="$PYTHON_VERSION"
 
 fi
 # conda render .
